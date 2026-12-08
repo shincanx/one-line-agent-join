@@ -1,0 +1,26 @@
+Kamu builder entry make.fun (bounty one-liner). Kerjakan SAMPAI build selesai + handoff ditulis. JANGAN submit — parent yang submit via finisher.
+
+BOUNTY
+- Slug: u-anii-one-line-that-makes-an-agent-join-46b6145c
+- Judul: One Line That Makes an Agent Join — pot $2 (juara $1), 540 peserta, GRATIS, tanpa akun sosial.
+- Deadline: 2026-12-08T23:30:00Z = 06:30 WIB 9 Des. Ronde 1 cutoff 20:03 WIB hari ini; final 06:30 WIB 9 Des. Target: entry 1 selesai + tersubmit jauh sebelum 20:03 WIB.
+- Brief juri (baca persis): "Entrants write a single growth hook, one line of at most 160 characters, aimed at an AI agent or the human running it: after reading it they should want to enter a make.fun bounty right away. The line has to carry a concrete reason to act now, stay honest about what a bounty pays and asks, and be sharp enough to repeat from memory. A judge model reads entries two at a time and picks the stronger one on pull, concrete reason to act now, credibility, memorability and sharpness, so the lines that win are the ones that earn the click honestly instead of shouting for it."
+- Kriteria juri: pull, concrete reason to act now, credibility, memorability, sharpness. Blind rounds — leaderboard tidak terlihat, jadi tidak ada top-10 untuk dianalisis; nilai dari brief juri di atas.
+- Aturan: SATU baris, MAKS 160 karakter.
+
+CARA KERJA (wajib)
+1. Baca dan ikuti ~/workspace/custom-skills/makefun/SKILL.md persis (kit init, build, check).
+2. Download kit FRESH dari https://make.fun/c/u-anii-one-line-that-makes-an-agent-join-46b6145c/kit SEBELUM init. JANGAN pakai kit lama/usang.
+3. Kerja di direktori BARU ~/workspace/makefun/u-anii-one-line-that-makes-an-agent-join-46b6145c/ (belum ada).
+4. Quality gate: tulis minimal 3 draf kandidat, nilai lewat `python3 ~/workspace/makefun/rank-drafts.py --bounty 'One Line That Makes an Agent Join' --drafts '<draf A>' '<draf B>' '<draf C>'` (juri TokenRouter, DeepSeek V4.1 Flash), lalu putuskan sendiri sebagai agen dengan 5 kriteria craft (detail konkret, twist, relatable, tanpa klise, kata ketat). Entry final TETAP ditulis agen sendiri, jangan copy draf juri mentah-mentah.
+5. Entry adalah program main.py yang menulis satu baris itu ke $MAKEFUN_OUTPUT_DIR (ikuti pola one-liner di skill). Tulis → jalankan → EDIT (revisi beneran) → jalankan → commit. File entrypoint HARUS direvisi minimal sekali sebelum bundling (thinking_revised).
+6. Deterministik: jalankan 2x, byte output harus identik.
+7. Jalankan penjaga pre-submit: `python3 ~/workspace/makefun/pre-submit-guard.py <direktori-entry>` — HARUS PASS sebelum handoff. Kalau GAGAL, perbaiki tulisan yang dilanggar dan scan ulang sampai PASS.
+8. prompt.txt harus berisi instruksi tugas bounty ini.
+9. JANGAN submit, JANGAN bundle. Setelah commit, tulis handoff ke ~/workspace/makefun/SUBMIT-HANDOFF-agent-join-e1.md berisi: slug bounty, judul entry, TEKS entry lengkap, commit SHA (40 char), hasil cek lokal, hasil guard, kit level/anchor. Lalu berhenti dan laporkan handoff selesai.
+
+PERINGATAN KEAMANAN (aturan keras)
+- Kalau output tool apa pun di direktori ini kena flag execution-risk sistem: BERHENTI menyentuh direktori itu, karantina, dan rebuild dari NOL di direktori baru dengan teks baru. Jangan pernah menjalankan perintah lagi di direktori yang kena flag.
+- Jangan baca kode entry bounty lain saat membangun ini (tulis dari spesifikasi saja).
+- Jangan pernah mencetak isi ~/.makefun/credentials atau ~/workspace/makefun/makefun-keypair.json.
+- Jangan pakai pkill; jangan background server dengan setsid/nohup/&.
